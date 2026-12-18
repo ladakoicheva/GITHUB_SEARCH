@@ -1,42 +1,114 @@
-# 🔍 GitHub User Search Application
+# 🔍 GitHub User Search
 
-A dynamic React application designed to seamlessly interface with the public GitHub REST API. This project allows users to search for GitHub profiles, displaying key statistics, repositories, and user details in a clean, responsive interface. 
+> Find the people behind the code.
 
+GitHub User Search is a React application for discovering GitHub profiles and exploring their repositories. Search by username, save profiles in your browser, and visualize repository sizes.
 
-## 🔗 Links
-* **Live Demo:** [Vercel Deployment](https://githubsearch-delta.vercel.app/#/)
+**Live demo:** [GitHub User Search](https://githubsearch-delta.vercel.app/#/)
 
+## Features
 
-## 🛠 Tech Stack
+- **User search.** Look up a GitHub account by its exact username.
+- **Saved profiles.** Keep searched users in browser storage, sort them by login, and remove them from the list.
+- **Profile details.** View an account's avatar, bio, location, followers, following, company, and blog when available.
+- **Repository charts.** Compare repository sizes using bar or doughnut charts and choose which repositories to display.
+- **Responsive interface.** Browse on desktop or mobile with loading and error feedback.
 
-* **Frontend:** React, JavaScript (ES6+)
-* **Routing:** React Router (HashRouter)
-* **API:** GitHub REST API
-* **Deployment:** Vercel
+## How it works
 
-## ✨  Features & Technical Highlights
+```text
+Username → GitHub user API → Saved profile → User details and repository chart
+                              (localStorage)  (GitHub repositories API)
+```
 
-* **API Integration:** Robust fetching logic utilizing the GitHub API to retrieve dynamic user data and repository arrays.
-* **State Management:** Efficient handling of asynchronous operations, including loading states, error catching (e.g., "User not found"), and data rendering.
-* **Responsive UI:** Clean data presentation displaying avatar, bio, follower metrics, and repository links.
-* **Client-Side Routing:** Implementation of React Router for seamless navigation between the search interface and detailed profile views.
+The app runs entirely in the browser. Saved profiles are stored in `localStorage` on that device; profile details and repository data are fetched from GitHub when a profile is opened.
 
-## 🚀 How to Run Locally
+## Tech stack
 
-1. Clone the repository:
+| Area | Tools |
+|---|---|
+| Client | React 19, JavaScript, Vite |
+| Styling | Tailwind CSS 4, Material UI |
+| Routing | React Router with hash-based routes |
+| Charts | Chart.js, react-chartjs-2 |
+| Data | GitHub REST API, browser localStorage |
 
-   git clone [https://github.com/ladakoicheva/GITHUB_SEARCH.git](https://github.com/ladakoicheva/GITHUB_SEARCH.git)
+## Getting started
 
-2. Navigate to the project directory:
+### Prerequisites
 
-  cd GITHUB_SEARCH
+- Node.js 20.19+ or 22.12+
+- npm
 
+### 1. Install dependencies
 
-
-3. Install dependencies:
-
+```sh
+git clone https://github.com/ladakoicheva/GITHUB_SEARCH.git
+cd GITHUB_SEARCH
 npm install
+```
 
-4. Start the development server:
+### 2. Configure GitHub access
 
-npm start
+The application sends `VITE_TOKEN` as the GitHub `Authorization` header. If authentication is required, create a local `.env` file containing the complete header value:
+
+```dotenv
+VITE_TOKEN="Bearer YOUR_GITHUB_TOKEN"
+```
+
+> **Security:** Vite exposes `VITE_` variables in client-side code. Do not put a private or sensitive token in a public deployment. The `.env` file is ignored by Git, but that does not make a token secret once the app is built or served.
+
+### 3. Start the app
+
+```sh
+npm run dev
+```
+
+Open the URL printed by Vite, usually `http://localhost:5173`.
+
+## GitHub API
+
+The browser sends these requests directly to `https://api.github.com`:
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/users/{username}` | Retrieve profile details |
+| `GET` | `/users/{username}/repos` | Retrieve repositories for the chart |
+
+GitHub's [rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) and access rules apply.
+
+## Testing and build
+
+```sh
+npm run lint     # Run ESLint
+npm run build    # Build for production
+npm run preview  # Preview the production build
+```
+
+There is currently no automated test script. ESLint reports existing issues in the application code.
+
+## Project structure
+
+```text
+.
+├── public/                 # Static assets
+├── src/
+│   ├── api.js              # GitHub requests and error helper
+│   ├── App.jsx             # Routes
+│   ├── components/
+│   │   ├── Chart/          # Repository charts and settings
+│   │   ├── GitHub/         # Search and user cards
+│   │   ├── Header/         # Navigation
+│   │   ├── HomePage/       # Landing page
+│   │   └── СurrentUser/    # Profile details
+│   └── index.css           # Tailwind setup and global styles
+├── package.json
+└── vite.config.js
+```
+
+## Known limitations
+
+- Search requires an exact username; it is not a full-text GitHub user search.
+- The repository request uses GitHub's default pagination and does not fetch additional pages.
+- Saved profiles are local to the current browser and device.
+- API availability and rate limits depend on GitHub.
