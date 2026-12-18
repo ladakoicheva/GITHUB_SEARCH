@@ -1,6 +1,5 @@
 
 import IOSSwitch from "../Switch/Switch";
-import './Repo.css'
 
 
 export default function Repo({ deleteRepo, add, repo, index, config }) {
@@ -23,10 +22,10 @@ export default function Repo({ deleteRepo, add, repo, index, config }) {
 
 
 
-    <li className="repo-item">
+    <li className="flex items-center justify-between gap-4 border-b border-white/10 px-3.5 py-3 text-[#eee6f8] last:border-0">
 
 
-      <label htmlFor={repo.id} className="repo-label">
+      <label htmlFor={repo.id} className="truncate text-sm">
         {repo.name}
       </label>
       <IOSSwitch

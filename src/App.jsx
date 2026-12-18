@@ -1,4 +1,3 @@
-import './App.css'
 import CurrentUserPage from './components/СurrentUser/CurrentUserPage'
 import GitHub from './components/GitHub/GitHubSearch/GitHub'
 import Home from './components/HomePage/Home'

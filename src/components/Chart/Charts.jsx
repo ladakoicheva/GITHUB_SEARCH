@@ -1,4 +1,3 @@
-import './Chart.css'
 import {
   Chart as ChartJS, ArcElement, Tooltip, Legend, CategoryScale,
   LinearScale,
@@ -197,24 +196,24 @@ export default function Charts({ repos }) {
     < >
       {userRepos.length !== 0 ?
 
-        <div>
-          <select onChange={changeChart} value={chartType} name="" id="">
+        <div className="mb-5 flex flex-wrap gap-2">
+          <select className="min-h-11 rounded-xl border border-white/20 bg-[#342346] px-3 text-sm font-semibold text-white outline-none focus:border-[#c084fc] focus:ring-2 focus:ring-[#c084fc]/30" onChange={changeChart} value={chartType} name="" id="">
             <option value="Doughnut">Doughnut</option>
             <option value="Bar">Bar</option>
           </select>
-          <button className='searchBtn' onClick={() => setIsOpenSetting(!isOpenSetting)}>change setting</button >
+          <button className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl bg-[#f472b6] px-4 text-sm font-bold text-[#25112d] transition hover:bg-[#e879f9]" onClick={() => setIsOpenSetting(!isOpenSetting)}>change setting</button >
 
         </div> : null}
-      <section className='info'>
+      <section className="flex w-full flex-col items-center justify-center gap-5 md:flex-row md:items-start md:gap-6">
 
         {repos &&
-          userRepos.length !== 0 ? <div className='chart'>
+          userRepos.length !== 0 ? <div className="w-full min-w-0 flex-1 md:max-w-2xl">
           {chartType == 'Doughnut' ? <Doughnut data={data} options={options} /> : <Bar options={optionsForBar} data={data} ></Bar>}
         </div> : null
         }
 
         {isOpenSetting &&
-          <ul >
+          <ul className="max-h-80 w-full min-w-0 overflow-auto rounded-2xl border border-white/10 bg-[#342346] p-2 md:max-w-xs">
             <Setting repos={repos} add={addRepo} deleteRepo={deleteRepo} toggle={toggle} config={config}></Setting>
           </ul>
 

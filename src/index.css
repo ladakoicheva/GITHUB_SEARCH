@@ -1,69 +1,48 @@
-/*var(--bg);*/
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  /*--accent-bg: rgba(170, 59, 255, 0.1);*/
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-  
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: linear-gradient(135deg, #2b1845 0%, #15102c 100%);
-  color: #e2e8f0;
-  margin: 0;
+@theme {
+  --font-sans: "DM Sans Variable", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "DM Serif Display", Georgia, serif;
+}
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  body {
+    @apply m-0 min-h-screen min-w-[320px] bg-[#15102c] font-sans text-[#f4efff] antialiased;
+    background-image: linear-gradient(135deg, #2b1845 0%, #15102c 70%);
+    background-attachment: fixed;
+  }
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  button,
+  input,
+  select {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e879f9;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    color: #fff;
+    background: #9344ba;
   }
 }
 
-
-
-a {
-  text-decoration: none;
+@keyframes spinner {
+  to { transform: rotate(0.5turn); }
 }
 
-#root {
-
-  
-  margin: 0 auto;
-  text-align: center;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+.loader {
+  --b: 5px;
+  width: 32px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f472b6;
+  -webkit-mask:
+    repeating-conic-gradient(#0000 0deg, #000 1deg 70deg, #0000 71deg 90deg),
+    radial-gradient(farthest-side, #0000 calc(100% - var(--b) - 1px), #000 calc(100% - var(--b)));
+  -webkit-mask-composite: destination-in;
+  mask-composite: intersect;
+  animation: spinner 1s infinite;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    /*--accent-bg: rgba(192, 132, 252, 0.15);*/
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }}
-
-
-

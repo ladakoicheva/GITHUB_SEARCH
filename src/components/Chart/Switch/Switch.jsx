@@ -16,11 +16,11 @@ const IOSSwitch = styled((props) => (
       transform: 'translateX(16px)',
       color: '#fff',
       '& + .MuiSwitch-track': {
-        backgroundColor: '#65C466',
+        backgroundColor: '#c084fc',
         opacity: 1,
         border: 0,
         ...theme.applyStyles('dark', {
-          backgroundColor: '#2ECA45',
+          backgroundColor: '#c084fc',
         }),
       },
       '&.Mui-disabled + .MuiSwitch-track': {
@@ -28,7 +28,7 @@ const IOSSwitch = styled((props) => (
       },
     },
     '&.Mui-focusVisible .MuiSwitch-thumb': {
-      color: '#33cf4d',
+      color: '#c084fc',
       border: '6px solid #fff',
     },
     '&.Mui-disabled .MuiSwitch-thumb': {
