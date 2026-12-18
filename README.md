@@ -4,7 +4,7 @@
 
 GitHub User Search is a React application for discovering GitHub profiles and exploring their repositories. Search by username, save profiles in your browser, and visualize repository sizes.
 
-**Live demo:** [GitHub User Search](https://githubsearch-delta.vercel.app/#/)
+**Live demo:** [GitHub User Search](https://github-search-j7o5w4x4e-ladakoichevas-projects.vercel.app/#/)
 
 ## Features
 
